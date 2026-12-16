@@ -1,0 +1,21 @@
+{
+  "name": "brahmanda-srishti-cosmos",
+  "version": "1.0.0",
+  "description": "Interactive scroll-driven web presentation and 12-chapter animated documentary visualizing Hindu cosmology (Srishti) across Vedic, Samkhya, Upanishadic, and Puranic scriptures alongside Big Bang parallels.",
+  "main": "index.html",
+  "scripts": {
+    "serve": "python -m http.server 8765 --bind 127.0.0.1",
+    "check": "node --check data/scriptures.js && node --check scripts/cosmos-canvas.js && node --check scripts/audio-engine.js && node --check scripts/cinema-engine.js && node --check scripts/app.js"
+  },
+  "keywords": [
+    "hindu-cosmology",
+    "srishti",
+    "brahmanda",
+    "nasadiya-sukta",
+    "samkhya",
+    "puranas",
+    "canvas-animation",
+    "web-audio"
+  ],
+  "license": "MIT"
+}

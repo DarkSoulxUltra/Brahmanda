@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brahmāṇḍa — The Sacred Architecture of Creation (Sṛṣṭi)</title>
+  <meta
+    name="description"
+    content="An interactive scroll-driven presentation of Hindu cosmology (Srishti) across the Rig Veda, Upanishads, Samkhya Karika, and Puranas."
+  />
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Noto Serif Devanagari, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Top Scroll Progress Hairline -->
+  <div class="top-scroll-bar" aria-hidden="true">
+    <div class="top-scroll-bar__fill" id="top-scroll-fill"></div>
+  </div>
+
+  <!-- 60fps Continuous Cosmic Canvas -->
+  <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Header -->
+  <header class="site-header">
+    <a href="#stage-1" class="brand-mark" aria-label="Brahmanda home">
+      <span class="brand-mark__om" aria-hidden="true">ॐ</span>
+      <span class="brand-mark__text">
+        <span class="brand-mark__title">Brahmāṇḍa</span>
+        <span class="brand-mark__sub">Vedic · Sāṃkhya · Purāṇic Cosmology</span>
+      </span>
+    </a>
+
+    <div class="header-actions">
+      <button type="button" class="pill-btn" id="btn-cinema-open" style="border-color: var(--cyan); color: var(--cyan);">
+        <span>▶</span>
+        <span>Creation Film</span>
+      </button>
+      <button type="button" class="pill-btn" id="btn-archive" aria-label="Open Scriptural Archive">
+        <span>📜</span>
+        <span>Scriptural Archive</span>
+      </button>
+      <button type="button" class="pill-btn" id="btn-audio" aria-pressed="false">
+        <span class="audio-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span id="audio-label">Oṃ Soundscape</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sticky Side Sanskrit Progress Indicator -->
+  <nav class="stage-rail" id="stage-rail" aria-label="Creation Stages Navigation">
+    <button type="button" class="stage-rail__item is-active" data-target="stage-1">
+      <span class="stage-rail__label">१ · परब्रह्म · Void</span>
+      <span class="stage-rail__dot"></span>
+    </button>
+    <button type="button" class="stage-rail__item" data-target="stage-2">
+      <span class="stage-rail__label">२ · हिरण्यगर्भ · Womb</span>
+      <span class="stage-rail__dot"></span>
+    </button>
+    <button type="button" class="stage-rail__item" data-target="stage-3">
+      <span class="stage-rail__label">३ · प्रणव ॐ · Sound</span>
+      <span class="stage-rail__dot"></span>
+    </button>
+    <button type="button" class="stage-rail__item" data-target="stage-4">
+      <span class="stage-rail__label">४ · पद्मनाभ · Dreamer</span>
+      <span class="stage-rail__dot"></span>
+    </button>
+    <button type="button" class="stage-rail__item" data-target="stage-5">
+      <span class="stage-rail__label">५ · त्रिगुण · Sāṃkhya</span>
+      <span class="stage-rail__dot"></span>
+    </button>
+    <button type="button" class="stage-rail__item" data-target="stage-6">
+      <span class="stage-rail__label">६ · महाभूत · Elements</span>
+      <span class="stage-rail__dot"></span>
+    </button>
+    <button type="button" class="stage-rail__item" data-target="stage-7">
+      <span class="stage-rail__label">७ · कालचक्र · Cycle</span>
+      <span class="stage-rail__dot"></span>
+    </button>
+  </nav>
+
+  <main id="stages-container">
+    <!-- ================================================================
+         STAGE 1: THE PRIMORDIAL VOID (PARA BRAHMAN & NASADIYA SUKTA)
+         ================================================================ -->
+    <section class="stage is-visible" id="stage-1" data-stage="0">
+      <div class="stage-inner">
+        <div class="stage-grid stage-grid--centered">
+          <div class="void-orb-wrap reveal">
+            <div class="void-orb" title="Tad Ekam — That One">तदेकम्</div>
+          </div>
+
+          <div class="stage-kicker reveal">
+            <span>Stage 01</span>
+            <span>·</span>
+            <span class="stage-kicker__deva">परब्रह्म · नासदीय सूक्त</span>
+          </div>
+
+          <h1 class="stage-title reveal reveal-delay-1">The Primordial Void</h1>
+          <p class="stage-subtitle reveal reveal-delay-1">
+            <button type="button" class="term-link" data-term="Para Brahman">Para Brahman</button>
+            &amp; the
+            <button type="button" class="term-link" data-term="Nāsadīya Sūkta">Nāsadīya Sūkta</button>
+            (Rig Veda 10.129)
+          </p>
+
+          <p class="stage-copy reveal reveal-delay-2">
+            Before stars, space, or even the division of darkness and light, there was neither
+            non-existence (<em>asat</em>) nor existence (<em>sat</em>). In infinite stillness,
+            pure unmanifest consciousness—<em>Tad Ekam</em> ("That One")—breathed without wind by
+            its own sovereign stillness.
+          </p>
+
+          <blockquote class="verse-card reveal reveal-delay-2">
+            <p class="verse-card__deva">
+              नासदासीन्नो सदासीत्तदानीं नासीद्रजो नो व्योमा परो यत् ।
+              आनीदवातं स्वधया तदेकं तस्माद्धान्यन्न परः किं चनास ॥
+            </p>
+            <p class="verse-card__iast">
+              nā́sad āsīn nó sád āsīt tadā́nīṃ nā́sīd rájo nó víomā paró yát |
+              ā́nīd avātáṃ svadháyā tád ékaṃ tásmād dhānyán ná paráḥ kiṃ canā́sa ||
+            </p>
+            <p class="verse-card__translation">
+              “Then even nothingness was not, nor existence; there was no realm of air, no sky
+              beyond it… That One Thing, breathless, breathed by its own nature: apart from it
+              was nothing whatsoever.”
+            </p>
+            <footer class="verse-card__cite">Rig Veda 10.129.1–2 · Trans. Ralph T. H. Griffith</footer>
+          </blockquote>
+
+          <div class="stage-actions reveal reveal-delay-3">
+            <button type="button" class="btn-explore" id="btn-hero-cinema">
+              <span>▶ Watch Creation Film (Big Bang &amp; Mahā-Viṣṇu)</span>
+            </button>
+            <button type="button" class="btn-ghost" data-explore="stage-1">
+              <span>Read Full 7-Verse Hymn</span>
+            </button>
+            <button type="button" class="btn-ghost" data-jump="stage-2">
+              Descend ↓
+            </button>
+          </div>
+
+          <div class="scroll-cue reveal reveal-delay-3" aria-hidden="true">
+            <span>Scroll to witness creation</span>
+            <span class="scroll-cue__line"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 2: THE COSMIC WATERS & HIRANYAGARBHA
+         ================================================================ -->
+    <section class="stage" id="stage-2" data-stage="1">
+      <div class="stage-inner">
+        <div class="stage-grid">
+          <div>
+            <div class="stage-kicker reveal">
+              <span>Stage 02</span>
+              <span>·</span>
+              <span class="stage-kicker__deva">गर्भोदक · हिरण्यगर्भ</span>
+            </div>
+            <h2 class="stage-title reveal reveal-delay-1">The Cosmic Waters &amp; Golden Womb</h2>
+            <p class="stage-subtitle reveal reveal-delay-1">
+              <button type="button" class="term-link" data-term="Garbhodaka">Garbhodaka</button>
+              &amp;
+              <button type="button" class="term-link" data-term="Hiraṇyagarbha">Hiraṇyagarbha</button>
+            </p>
+
+            <p class="stage-copy reveal reveal-delay-2">
+              Through the quiet heat of contemplative fervor (<button type="button" class="term-link" data-term="Tapas">Tapas</button>),
+              the unmanifest abyss stirs into boundless primordial waters. Within those luminous depths
+              arises <button type="button" class="term-link" data-term="Kāma">Kāma</button>—the first
+              cosmic longing to express—coalescing into <strong>Hiraṇyagarbha</strong>, the radiant
+              Golden Womb or Egg (<button type="button" class="term-link" data-term="Brahmāṇḍa">Brahmāṇḍa</button>).
+            </p>
+
+            <blockquote class="verse-card reveal reveal-delay-2">
+              <p class="verse-card__deva">
+                हिरण्यगर्भः समवर्तताग्रे भूतस्य जातः पतिरेक आसीत् ।
+                स दाधार पृथिवीं द्यामुतेमां कस्मै देवाय हविषा विधेम ॥
+              </p>
+              <p class="verse-card__iast">
+                hiraṇyagarbhaḥ samavartatāgre bhūtasya jātaḥ patir eka āsīt |
+                sa dādhāra pṛthivīṃ dyām utemāṃ kasmai devāya haviṣā vidhema ||
+              </p>
+              <p class="verse-card__translation">
+                “In the beginning rose Hiraṇyagarbha, born as the sole Lord of all created beings.
+                He established and upholds this earth and heaven.”
+              </p>
+              <footer class="verse-card__cite">Rig Veda 10.121.1 · Hiraṇyagarbha Sūkta</footer>
+            </blockquote>
+
+            <div class="stage-actions reveal reveal-delay-3">
+              <button type="button" class="btn-explore" data-explore="stage-2">
+                <span>Explore Stage &amp; Manusmṛti Cosmology</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="visual-panel reveal reveal-delay-2">
+            <svg class="hiranya-svg" viewBox="0 0 400 370" role="img" aria-label="Hiranyagarbha Golden Womb over Cosmic Waters">
+              <defs>
+                <radialGradient id="eggGlow" cx="50%" cy="46%" r="54%">
+                  <stop offset="0%" stop-color="#FFF9DC" />
+                  <stop offset="38%" stop-color="#D4AF37" />
+                  <stop offset="75%" stop-color="#8A6414" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#11132B" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="auraGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.45" />
+                  <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#05050A" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Ambient Aura -->
+              <circle cx="200" cy="185" r="158" fill="url(#auraGlow)" />
+
+              <!-- Rotating Light Rays -->
+              <g class="hiranya-rays" stroke="#D4AF37" stroke-opacity="0.32" stroke-width="1.2">
+                <line x1="200" y1="35" x2="200" y2="335" />
+                <line x1="50" y1="185" x2="350" y2="185" />
+                <line x1="94" y1="79" x2="306" y2="291" />
+                <line x1="306" y1="79" x2="94" y2="291" />
+                <line x1="125" y1="55" x2="275" y2="315" />
+                <line x1="275" y1="55" x2="125" y2="315" />
+              </g>
+
+              <!-- Garbhodaka Water Ripples -->
+              <g fill="none" stroke="#38BDF8">
+                <ellipse cx="200" cy="285" rx="76" ry="18" stroke-opacity="0.55" stroke-width="1.3" />
+                <ellipse cx="200" cy="292" rx="118" ry="26" stroke-opacity="0.38" stroke-width="1.1" />
+                <ellipse cx="200" cy="300" rx="164" ry="34" stroke-opacity="0.22" stroke-width="1" />
+              </g>
+
+              <!-- Golden Egg -->
+              <g class="hiranya-egg">
+                <ellipse cx="200" cy="182" rx="68" ry="86" fill="url(#eggGlow)" stroke="#F3E09D" stroke-width="1.5" stroke-opacity="0.7" />
+                <ellipse cx="200" cy="182" rx="44" ry="56" fill="none" stroke="#FFF7D6" stroke-width="0.9" stroke-opacity="0.45" stroke-dasharray="4 5" />
+                <text x="200" y="191" text-anchor="middle" fill="#1A1205" font-family="Noto Serif Devanagari, serif" font-size="22" font-weight="600">
+                  हिरण्यगर्भ
+                </text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 3: THE PRIMORDIAL VIBRATION (PRANAVA / OM)
+         ================================================================ -->
+    <section class="stage" id="stage-3" data-stage="2">
+      <div class="stage-inner">
+        <div class="stage-grid">
+          <div class="visual-panel om-stage-box reveal">
+            <div class="om-mandala" aria-live="polite">
+              <span class="om-ring"></span>
+              <span class="om-ring"></span>
+              <span class="om-ring"></span>
+              <span class="om-glyph" id="om-glyph">ॐ</span>
+            </div>
+
+            <div class="om-syllables" role="tablist" aria-label="Mandukya Upanishad Om Matras">
+              <button type="button" class="om-syllable-btn is-active" data-matra="a">
+                <strong>अ · A</strong>
+                <span>Vaiśvānara</span>
+              </button>
+              <button type="button" class="om-syllable-btn" data-matra="u">
+                <strong>उ · U</strong>
+                <span>Hiraṇyagarbha</span>
+              </button>
+              <button type="button" class="om-syllable-btn" data-matra="m">
+                <strong>म · M</strong>
+                <span>Īśvara</span>
+              </button>
+              <button type="button" class="om-syllable-btn" data-matra="turiya">
+                <strong>· · Silence</strong>
+                <span>Turīya</span>
+              </button>
+            </div>
+
+            <div class="om-syllable-readout" id="om-readout">
+              <strong>A-kāra (Waking · Jāgrat):</strong> The outward gross universe of waking experience and physical cosmos.
+            </div>
+          </div>
+
+          <div>
+            <div class="stage-kicker reveal">
+              <span>Stage 03</span>
+              <span>·</span>
+              <span class="stage-kicker__deva">प्रणव · नादब्रह्म ॐ</span>
+            </div>
+            <h2 class="stage-title reveal reveal-delay-1">The Primordial Vibration</h2>
+            <p class="stage-subtitle reveal reveal-delay-1">
+              <button type="button" class="term-link" data-term="Praṇava / Oṃ">Praṇava (Oṃ)</button>,
+              <button type="button" class="term-link" data-term="Nāda Brahma">Nāda Brahma</button>
+              &amp; <button type="button" class="term-link" data-term="Kāla">Kāla</button>
+            </p>
+
+            <p class="stage-copy reveal reveal-delay-2">
+              The Golden Womb divides and resonates with the first unstruck cosmic sound:
+              <strong>Praṇava (ॐ)</strong>. In Vedic metaphysics, the universe originates as
+              <em>Nāda Brahma</em>—sacred acoustic vibration whose concentric waves weave
+              geometry, light, and the rhythmic current of cosmic time (<em>Kāla</em>).
+            </p>
+
+            <blockquote class="verse-card reveal reveal-delay-2">
+              <p class="verse-card__deva">
+                ॐ इत्येतदक्षरमिदं सर्वं तस्योपव्याख्यानं भूतं भवद्भविष्यदिति सर्वमोङ्कार एव ।
+              </p>
+              <p class="verse-card__iast">
+                oṃ ity etad akṣaram idaṃ sarvaṃ tasyopavyākhyānaṃ bhūtaṃ bhavad bhaviṣyad iti sarvam oṅkāra eva |
+              </p>
+              <p class="verse-card__translation">
+                “Oṃ—this imperishable syllable is all this universe. Past, present, and future—all
+                is Oṃ alone; and whatever transcends threefold time, that too is Oṃ.”
+              </p>
+              <footer class="verse-card__cite">Māṇḍūkya Upaniṣad · Verse 1</footer>
+            </blockquote>
+
+            <div class="stage-actions reveal reveal-delay-3">
+              <button type="button" class="btn-explore" data-explore="stage-3">
+                <span>Explore Māṇḍūkya &amp; Acoustic Cosmology</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 4: THE COSMIC DREAMER (MAHA VISHNU & BRAHMA)
+         ================================================================ -->
+    <section class="stage" id="stage-4" data-stage="3">
+      <div class="stage-inner">
+        <div class="stage-grid">
+          <div>
+            <div class="stage-kicker reveal">
+              <span>Stage 04</span>
+              <span>·</span>
+              <span class="stage-kicker__deva">पद्मनाभ · महाविष्णु व ब्रह्मा</span>
+            </div>
+            <h2 class="stage-title reveal reveal-delay-1">The Cosmic Dreamer</h2>
+            <p class="stage-subtitle reveal reveal-delay-1">
+              Mahāviṣṇu on
+              <button type="button" class="term-link" data-term="Ananta Śeṣa">Ananta Śeṣa</button>
+              &amp; the
+              <button type="button" class="term-link" data-term="Sahasrāra Padma">Sahasrāra Lotus</button>
+            </p>
+
+            <p class="stage-copy reveal reveal-delay-2">
+              In the Purāṇic vision, <strong>Garbhodakaśāyī Viṣṇu</strong> reclines in serene
+              <em>Yoga-Nidrā</em> upon the endless coils of <strong>Ananta Śeṣa</strong> amidst the
+              causal ocean. From His navel rises a golden lotus stalk, blooming petal by petal into
+              the cosmic <button type="button" class="term-link" data-term="Sahasrāra Padma">Loka-Padma</button>,
+              where four-faced <strong>Lord Brahmā</strong> awakens to architect the fourteen worlds.
+            </p>
+
+            <blockquote class="verse-card reveal reveal-delay-2">
+              <p class="verse-card__deva">
+                तल्लोकपद्मं स उ एव विष्णुः प्रावीविशत्सर्वगुणावभासम् ।
+                तस्मिन् स्वयं वेदमयो विधाता स्वयम्भुवं यं स्म वदन्ति सोऽभूत् ॥
+              </p>
+              <p class="verse-card__iast">
+                tal loka-padmaṃ sa u eva viṣṇuḥ prāvīviśat sarva-guṇāvabhāsam |
+                tasmin svayaṃ veda-mayo vidhātā svayam-bhuvaṃ yaṃ sma vadanti so ’bhūt ||
+              </p>
+              <p class="verse-card__translation">
+                “Into that universal lotus flower Lord Viṣṇu entered; and illuminated by all the
+                modes of nature, the Vedic creator known as the self-born Brahmā manifested therein.”
+              </p>
+              <footer class="verse-card__cite">Śrīmad-Bhāgavatam (Bhāgavata Purāṇa) 3.8.15</footer>
+            </blockquote>
+
+            <div class="stage-actions reveal reveal-delay-3">
+              <button type="button" class="btn-explore" data-explore="stage-4">
+                <span>Explore Purāṇic &amp; Puruṣa Sūkta Lore</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="visual-panel reveal reveal-delay-2">
+            <svg class="lotus-svg" viewBox="0 0 400 390" role="img" aria-label="Blooming Sahasrara Lotus rising from the Causal Ocean">
+              <defs>
+                <linearGradient id="stalkGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#2DD4BF" />
+                  <stop offset="50%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#E87A90" />
+                </linearGradient>
+                <linearGradient id="petalPink" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FBCFE8" />
+                  <stop offset="55%" stop-color="#E87A90" />
+                  <stop offset="100%" stop-color="#6B2150" />
+                </linearGradient>
+                <linearGradient id="petalGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FEF3C7" />
+                  <stop offset="60%" stop-color="#D4AF37" />
+                  <stop offset="100%" stop-color="#784E12" />
+                </linearGradient>
+                <radialGradient id="brahmaAura" cx="50%" cy="45%" r="50%">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.7" />
+                  <stop offset="50%" stop-color="#E87A90" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#05050A" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Cosmic Ocean & Ananta Shesha Stylized Wave Coils -->
+              <path
+                d="M25 322 Q95 298 165 320 T305 316 T380 324"
+                fill="none"
+                stroke="#2DD4BF"
+                stroke-width="2"
+                stroke-opacity="0.65"
+              />
+              <path
+                d="M15 344 Q115 325 200 344 T385 342"
+                fill="none"
+                stroke="#38BDF8"
+                stroke-width="1.4"
+                stroke-opacity="0.45"
+              />
+              <!-- Ananta Shesha Luminous Reclining Form -->
+              <path
+                d="M80 326 C115 304, 155 308, 198 318 C242 328, 285 325, 315 305"
+                fill="none"
+                stroke="#D4AF37"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-opacity="0.55"
+              />
+              <!-- Serpent Hoods Arc -->
+              <g fill="none" stroke="#F3E09D" stroke-width="1.3" stroke-opacity="0.65">
+                <path d="M298 308 Q312 276 326 292" />
+                <path d="M306 308 Q324 274 338 294" />
+                <path d="M314 310 Q334 282 345 302" />
+              </g>
+
+              <!-- Rising Lotus Stalk (Scroll-Animated) -->
+              <path
+                id="lotus-stalk"
+                d="M200 318 C194 270, 208 225, 200 175"
+                fill="none"
+                stroke="url(#stalkGrad)"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-dasharray="160"
+                stroke-dashoffset="0"
+              />
+
+              <!-- Brahma Radiant Seat Aura -->
+              <circle id="brahma-aura" cx="200" cy="145" r="95" fill="url(#brahmaAura)" />
+
+              <!-- Outer Lotus Petals (Scroll-Driven Opening) -->
+              <g id="lotus-bloom-group" transform="translate(200, 178)">
+                <path class="lotus-petal" data-open="-52" d="M0 0 C-24 -36 -28 -78 0 -106 C28 -78 24 -36 0 0 Z" fill="url(#petalPink)" fill-opacity="0.72" stroke="#F9A8D4" stroke-width="0.8" />
+                <path class="lotus-petal" data-open="52" d="M0 0 C-24 -36 -28 -78 0 -106 C28 -78 24 -36 0 0 Z" fill="url(#petalPink)" fill-opacity="0.72" stroke="#F9A8D4" stroke-width="0.8" />
+                <path class="lotus-petal" data-open="-32" d="M0 0 C-22 -42 -22 -84 0 -112 C22 -84 22 -42 0 0 Z" fill="url(#petalPink)" fill-opacity="0.84" stroke="#FBCFE8" stroke-width="0.9" />
+                <path class="lotus-petal" data-open="32" d="M0 0 C-22 -42 -22 -84 0 -112 C22 -84 22 -42 0 0 Z" fill="url(#petalPink)" fill-opacity="0.84" stroke="#FBCFE8" stroke-width="0.9" />
+                <path class="lotus-petal" data-open="-16" d="M0 0 C-18 -46 -18 -88 0 -118 C18 -88 18 -46 0 0 Z" fill="url(#petalGold)" fill-opacity="0.9" stroke="#FEF3C7" stroke-width="1" />
+                <path class="lotus-petal" data-open="16" d="M0 0 C-18 -46 -18 -88 0 -118 C18 -88 18 -46 0 0 Z" fill="url(#petalGold)" fill-opacity="0.9" stroke="#FEF3C7" stroke-width="1" />
+                <path class="lotus-petal" data-open="0" d="M0 0 C-18 -50 -16 -94 0 -122 C16 -94 18 -50 0 0 Z" fill="url(#petalGold)" stroke="#FFFBEB" stroke-width="1.1" />
+
+                <!-- Brahmā Emblem in the Lotus Heart -->
+                <circle cx="0" cy="-42" r="14" fill="#FFFBEB" fill-opacity="0.92" />
+                <text x="0" y="-37" text-anchor="middle" fill="#7C2D12" font-family="Noto Serif Devanagari, serif" font-size="13" font-weight="600">
+                  ब्रह्मा
+                </text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 5: PRAKRITI, PURUSHA & THE THREE GUNAS (SAMKHYA COSMOLOGY)
+         ================================================================ -->
+    <section class="stage" id="stage-5" data-stage="4">
+      <div class="stage-inner">
+        <div class="stage-grid">
+          <div class="visual-panel gunas-widget reveal">
+            <svg class="gunas-svg" viewBox="0 0 360 285" role="img" aria-label="Interactive Samkhya Three Gunas Triangle">
+              <defs>
+                <radialGradient id="gSattva" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FEF9C3" />
+                  <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.15" />
+                </radialGradient>
+                <radialGradient id="gRajas" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FB923C" />
+                  <stop offset="100%" stop-color="#F43F5E" stop-opacity="0.15" />
+                </radialGradient>
+                <radialGradient id="gTamas" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#A78BFA" />
+                  <stop offset="100%" stop-color="#4C1D95" stop-opacity="0.2" />
+                </radialGradient>
+              </defs>
+
+              <!-- Sacred Triangle Edges -->
+              <polygon
+                id="guna-triangle"
+                points="180,44 294,232 66,232"
+                fill="rgba(212,175,55,0.05)"
+                stroke="rgba(212,175,55,0.45)"
+                stroke-width="1.4"
+              />
+
+              <!-- Purusha Witness Eye & Mahat Spark at Center -->
+              <circle id="purusha-core" cx="180" cy="164" r="24" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="1.2" />
+              <text x="180" y="160" text-anchor="middle" fill="#F4F1EA" font-family="Cinzel, serif" font-size="10">PURUṢA</text>
+              <text id="kshobha-label" x="180" y="174" text-anchor="middle" fill="#38BDF8" font-size="9">Equilibrium</text>
+
+              <!-- Sattva Node -->
+              <g class="guna-node" data-guna="sattva" tabindex="0">
+                <circle cx="180" cy="44" r="34" fill="url(#gSattva)" stroke="#FDE68A" stroke-width="1.5" />
+                <text x="180" y="42" text-anchor="middle" fill="#FEFCE8" font-family="Cinzel, serif" font-size="11" font-weight="600">SATTVA</text>
+                <text x="180" y="56" text-anchor="middle" fill="#FDE68A" font-size="9">Harmony</text>
+              </g>
+
+              <!-- Rajas Node -->
+              <g class="guna-node" data-guna="rajas" tabindex="0">
+                <circle cx="294" cy="232" r="34" fill="url(#gRajas)" stroke="#F97316" stroke-width="1.5" />
+                <text x="294" y="230" text-anchor="middle" fill="#FFF7ED" font-family="Cinzel, serif" font-size="11" font-weight="600">RAJAS</text>
+                <text x="294" y="244" text-anchor="middle" fill="#FDBA74" font-size="9">Energy</text>
+              </g>
+
+              <!-- Tamas Node -->
+              <g class="guna-node" data-guna="tamas" tabindex="0">
+                <circle cx="66" cy="232" r="34" fill="url(#gTamas)" stroke="#8B5CF6" stroke-width="1.5" />
+                <text x="66" y="230" text-anchor="middle" fill="#F5F3FF" font-family="Cinzel, serif" font-size="11" font-weight="600">TAMAS</text>
+                <text x="66" y="244" text-anchor="middle" fill="#C4B5FD" font-size="9">Inertia</text>
+              </g>
+            </svg>
+
+            <div class="guna-controls">
+              <button type="button" class="guna-pill is-active" data-guna="sattva">Sattva (सत्त्व)</button>
+              <button type="button" class="guna-pill" data-guna="rajas">Rajas (रजस्)</button>
+              <button type="button" class="guna-pill" data-guna="tamas">Tamas (तमस्)</button>
+            </div>
+
+            <div class="guna-slider-wrap">
+              <div class="guna-slider-header">
+                <span>Guṇa Imbalance (Kṣobha)</span>
+                <span id="kshobha-readout">35% · Mahat &amp; Ahaṃkāra Stirring</span>
+              </div>
+              <input
+                type="range"
+                id="kshobha-slider"
+                class="guna-slider"
+                min="0"
+                max="100"
+                value="35"
+                aria-label="Simulate Guna imbalance from equilibrium to cosmic evolution"
+              />
+            </div>
+
+            <div class="guna-detail-box" id="guna-detail-box">
+              <h4>Sattva (सत्त्व) — Light · Clarity · Harmony</h4>
+              <p style="margin: 0;">
+                Buoyant and illuminating; dominates <strong>Mahat (Buddhi)</strong> and yields the
+                coordinating mind (<em>Manas</em>) and ten faculties of perception and action.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="stage-kicker reveal">
+              <span>Stage 05</span>
+              <span>·</span>
+              <span class="stage-kicker__deva">सांख्य · पुरुष प्रकृति व त्रिगुण</span>
+            </div>
+            <h2 class="stage-title reveal reveal-delay-1">Prakṛti, Puruṣa &amp; the Three Guṇas</h2>
+            <p class="stage-subtitle reveal reveal-delay-1">
+              Sāṃkhya Cosmology &amp; the 25 Tattvas
+            </p>
+
+            <p class="stage-copy reveal reveal-delay-2">
+              In Īśvarakṛṣṇa's <em>Sāṃkhya Kārikā</em>, creation begins when silent
+              <button type="button" class="term-link" data-term="Puruṣa">Puruṣa</button>
+              (Witness Consciousness) nears unmanifest
+              <button type="button" class="term-link" data-term="Prakṛti">Prakṛti</button>
+              (Primordial Nature). Their union breaks the equilibrium of the three
+              <button type="button" class="term-link" data-term="Guṇas">Guṇas</button>—Sattva,
+              Rajas, and Tamas—unfolding <button type="button" class="term-link" data-term="Mahat">Mahat</button>
+              (Cosmic Intelligence), <button type="button" class="term-link" data-term="Ahaṃkāra">Ahaṃkāra</button>
+              (Individuation), Mind, Senses, and Matter.
+            </p>
+
+            <blockquote class="verse-card reveal reveal-delay-2">
+              <p class="verse-card__deva">
+                प्रकृतेर्महांस्ततोऽहङ्कारस्तस्माद्गणश्च षोडशकः ।
+                तस्मादपि षोडशकात्पञ्चभ्यः पञ्च भूतानि ॥
+              </p>
+              <p class="verse-card__iast">
+                prakṛteḥ mahān tato ’haṅkāraḥ tasmād gaṇaś ca ṣoḍaśakaḥ |
+                tasmād api ṣoḍaśakāt pañcabhyaḥ pañca bhūtāni ||
+              </p>
+              <p class="verse-card__translation">
+                “From Prakṛti evolves Mahat; from that evolves Ahaṃkāra; from that evolves the
+                group of sixteen (mind, ten organs, five subtle elements); and from five of them,
+                the five gross elements.”
+              </p>
+              <footer class="verse-card__cite">Sāṃkhya Kārikā · Verse 22</footer>
+            </blockquote>
+
+            <div class="stage-actions reveal reveal-delay-3">
+              <button type="button" class="btn-explore" data-explore="stage-5" data-tab="tattvas">
+                <span>Explore All 25 Tattvas Cascade</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 6: PANCHA MAHABHUTAS & THE 14 LOKAS
+         ================================================================ -->
+    <section class="stage" id="stage-6" data-stage="5">
+      <div class="stage-inner">
+        <div class="stage-kicker reveal">
+          <span>Stage 06</span>
+          <span>·</span>
+          <span class="stage-kicker__deva">पञ्चमहाभूत · चतुर्दश लोक</span>
+        </div>
+        <h2 class="stage-title reveal reveal-delay-1">The Five Great Elements</h2>
+        <p class="stage-subtitle reveal reveal-delay-1">
+          <button type="button" class="term-link" data-term="Pañca Mahābhūtas">Pañca Mahābhūtas</button>
+          &amp; the 14 Lokas of the
+          <button type="button" class="term-link" data-term="Brahmāṇḍa">Brahmāṇḍa</button>
+        </p>
+
+        <p class="stage-copy reveal reveal-delay-2" style="max-width: 780px;">
+          As <em>Taittirīya Upaniṣad 2.1.1</em> declares, matter condenses sequentially from subtle
+          frequency to crystalline solidity: from Space arises Air, from Air arises Fire, from Fire
+          arises Water, and from Water arises Earth—weaving the physical cosmos and its 14 vertical
+          planes (<em>Lokas</em>). Click any element below to inspect its lineage.
+        </p>
+
+        <div class="elements-grid reveal reveal-delay-2" id="elements-grid">
+          <!-- 1. Akasha -->
+          <button type="button" class="element-card is-selected" data-element="akasha" style="--elem-color: #A78BFA;">
+            <span class="element-card__order">01 · SUBTLEST</span>
+            <div class="element-card__geom">
+              <svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true">
+                <circle class="anim-ring-1" cx="40" cy="40" r="32" fill="none" stroke="#A78BFA" stroke-width="1.3" stroke-opacity="0.55" />
+                <circle class="anim-ring-2" cx="40" cy="40" r="21" fill="none" stroke="#C4B5FD" stroke-width="1.3" stroke-opacity="0.78" />
+                <circle cx="40" cy="40" r="8" fill="#A78BFA" fill-opacity="0.35" stroke="#EDE9FE" stroke-width="1.2" />
+              </svg>
+            </div>
+            <h3 class="element-card__title">Ākāśa</h3>
+            <span class="element-card__deva">आकाश · Ether</span>
+            <div class="element-card__tanmatra">Śabda (Sound)</div>
+          </button>
+
+          <!-- 2. Vayu -->
+          <button type="button" class="element-card" data-element="vayu" style="--elem-color: #38BDF8;">
+            <span class="element-card__order">02 · MOTION</span>
+            <div class="element-card__geom">
+              <svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true">
+                <path class="anim-wind" d="M10 26 Q30 16 48 26 T70 22" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="14 6" stroke-linecap="round" />
+                <path class="anim-wind" d="M8 42 Q32 32 52 42 T72 40" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-dasharray="16 6" stroke-linecap="round" />
+                <path class="anim-wind" d="M14 58 Q36 50 56 58 T70 54" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="12 6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="element-card__title">Vāyu</h3>
+            <span class="element-card__deva">वायु · Air</span>
+            <div class="element-card__tanmatra">Sparśa (Touch)</div>
+          </button>
+
+          <!-- 3. Agni -->
+          <button type="button" class="element-card" data-element="agni" style="--elem-color: #F59E0B;">
+            <span class="element-card__order">03 · RADIANCE</span>
+            <div class="element-card__geom">
+              <svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true">
+                <polygon points="40,12 66,62 14,62" fill="rgba(245,158,11,0.14)" stroke="#F59E0B" stroke-width="1.5" />
+                <path class="anim-flame" d="M40 22 C48 34 52 46 40 58 C28 46 32 34 40 22 Z" fill="rgba(251,191,36,0.45)" stroke="#FDE68A" stroke-width="1.2" />
+              </svg>
+            </div>
+            <h3 class="element-card__title">Agni</h3>
+            <span class="element-card__deva">अग्नि · Fire</span>
+            <div class="element-card__tanmatra">Rūpa (Form)</div>
+          </button>
+
+          <!-- 4. Apas -->
+          <button type="button" class="element-card" data-element="apas" style="--elem-color: #2DD4BF;">
+            <span class="element-card__order">04 · FLUIDITY</span>
+            <div class="element-card__geom">
+              <svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true">
+                <polygon points="40,66 15,22 65,22" fill="rgba(45,212,191,0.1)" stroke="#2DD4BF" stroke-width="1.3" />
+                <path class="anim-wave" d="M18 38 Q30 31 40 38 T62 38" fill="none" stroke="#5EEAD4" stroke-width="1.8" />
+                <path class="anim-wave" d="M22 48 Q32 42 40 48 T58 48" fill="none" stroke="#2DD4BF" stroke-width="1.6" />
+              </svg>
+            </div>
+            <h3 class="element-card__title">Āpas</h3>
+            <span class="element-card__deva">आपस् · Water</span>
+            <div class="element-card__tanmatra">Rasa (Taste)</div>
+          </button>
+
+          <!-- 5. Prithvi -->
+          <button type="button" class="element-card" data-element="prithvi" style="--elem-color: #D4AF37;">
+            <span class="element-card__order">05 · DENSEST</span>
+            <div class="element-card__geom">
+              <svg viewBox="0 0 80 80" width="76" height="76" aria-hidden="true">
+                <g class="anim-cube">
+                  <rect x="21" y="21" width="38" height="38" fill="rgba(212,175,55,0.14)" stroke="#D4AF37" stroke-width="1.4" />
+                  <rect x="21" y="21" width="38" height="38" transform="rotate(45 40 40)" fill="none" stroke="#F3E09D" stroke-width="1.1" />
+                </g>
+                <circle cx="40" cy="40" r="6" fill="#D4AF37" />
+              </svg>
+            </div>
+            <h3 class="element-card__title">Pṛthvī</h3>
+            <span class="element-card__deva">पृथ्वी · Earth</span>
+            <div class="element-card__tanmatra">Gandha (Smell)</div>
+          </button>
+        </div>
+
+        <div class="element-inspector reveal reveal-delay-3" id="element-inspector">
+          <div>
+            <strong style="color: var(--gold-soft); font-family: var(--font-display);" id="elem-insp-title">
+              01 · Ākāśa (आकाश) — Ether · Space
+            </strong>
+            <p style="margin: 0.25rem 0 0; font-size: 0.86rem; color: var(--text-muted);" id="elem-insp-desc">
+              The subtlest, all-pervading matrix of space that grants room for vibration and expansion to exist.
+            </p>
+          </div>
+          <div class="quality-chips" id="elem-insp-qualities">
+            <span class="quality-chip">Śabda (Sound)</span>
+          </div>
+        </div>
+
+        <div class="stage-actions reveal reveal-delay-3">
+          <button type="button" class="btn-explore" data-explore="stage-6" data-tab="lokas">
+            <span>Explore the 14 Lokas Atlas &amp; Taittirīya 2.1.1</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STAGE 7: THE ETERNAL CYCLE (KALPA, YUGAS & PRALAYA)
+         ================================================================ -->
+    <section class="stage" id="stage-7" data-stage="6">
+      <div class="stage-inner">
+        <div class="stage-grid">
+          <div class="visual-panel reveal">
+            <svg class="kalachakra-svg" viewBox="0 0 400 400" role="img" aria-label="Kalachakra Cosmic Wheel showing 4 Yugas and Trimurti">
+              <defs>
+                <radialGradient id="chakraCore" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFBEB" />
+                  <stop offset="55%" stop-color="#D4AF37" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#11132B" stop-opacity="0.1" />
+                </radialGradient>
+              </defs>
+
+              <!-- Outer 4-Yuga Proportional Arcs (4:3:2:1 ratio => 144°, 108°, 72°, 36°) -->
+              <g class="kalachakra-outer" fill="none" stroke-width="18" stroke-linecap="butt">
+                <!-- Satya Yuga: 144 deg (r=160, circumference ~1005.3 => 402.1) -->
+                <circle cx="200" cy="200" r="160" stroke="#FDE68A" stroke-opacity="0.68" stroke-dasharray="396 609.3" stroke-dashoffset="0" />
+                <!-- Treta Yuga: 108 deg (~301.6) -->
+                <circle cx="200" cy="200" r="160" stroke="#38BDF8" stroke-opacity="0.68" stroke-dasharray="295 710.3" stroke-dashoffset="-402.1" />
+                <!-- Dvapara Yuga: 72 deg (~201.1) -->
+                <circle cx="200" cy="200" r="160" stroke="#E87A90" stroke-opacity="0.72" stroke-dasharray="195 810.3" stroke-dashoffset="-703.7" />
+                <!-- Kali Yuga: 36 deg (~100.5) -->
+                <circle cx="200" cy="200" r="160" stroke="#8B5CF6" stroke-opacity="0.82" stroke-dasharray="94.5 910.8" stroke-dashoffset="-904.8" />
+              </g>
+
+              <!-- Inner Trimurti Ring -->
+              <g class="kalachakra-inner">
+                <circle cx="200" cy="200" r="112" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="1.2" stroke-dasharray="5 5" />
+                <polygon points="200,96 290,252 110,252" fill="rgba(212,175,55,0.06)" stroke="#D4AF37" stroke-width="1.3" />
+              </g>
+
+              <!-- Trimurti Labels -->
+              <g font-family="Cinzel, serif" font-size="11" text-anchor="middle">
+                <circle cx="200" cy="96" r="24" fill="#11132B" stroke="#F3E09D" stroke-width="1.2" />
+                <text x="200" y="94" fill="#FDE68A" font-weight="600">BRAHMĀ</text>
+                <text x="200" y="106" fill="#B5B8CC" font-size="8">Sṛṣṭi</text>
+
+                <circle cx="290" cy="252" r="24" fill="#11132B" stroke="#38BDF8" stroke-width="1.2" />
+                <text x="290" y="250" fill="#7DD3FC" font-weight="600">VIṢṆU</text>
+                <text x="290" y="262" fill="#B5B8CC" font-size="8">Sthiti</text>
+
+                <circle cx="110" cy="252" r="24" fill="#11132B" stroke="#E87A90" stroke-width="1.2" />
+                <text x="110" y="250" fill="#F9A8D4" font-weight="600">ŚIVA</text>
+                <text x="110" y="262" fill="#B5B8CC" font-size="8">Saṃhāra</text>
+              </g>
+
+              <!-- Center Bindu -->
+              <circle cx="200" cy="200" r="34" fill="url(#chakraCore)" stroke="#D4AF37" stroke-width="1.2" />
+              <text x="200" y="197" text-anchor="middle" fill="#1A1205" font-family="Noto Serif Devanagari, serif" font-size="14" font-weight="600">कालचक्र</text>
+              <text x="200" y="211" text-anchor="middle" fill="#1A1205" font-size="8.5" font-weight="600">4.32B YRS</text>
+            </svg>
+
+            <div class="yuga-legend" id="yuga-legend">
+              <button type="button" class="yuga-chip is-active" data-yuga="0">
+                <strong>Satya Yuga · 4×</strong>
+                <span>1,728,000 yrs · 100% Dharma</span>
+              </button>
+              <button type="button" class="yuga-chip" data-yuga="1">
+                <strong>Tretā Yuga · 3×</strong>
+                <span>1,296,000 yrs · 75% Dharma</span>
+              </button>
+              <button type="button" class="yuga-chip" data-yuga="2">
+                <strong>Dvāpara Yuga · 2×</strong>
+                <span>864,000 yrs · 50% Dharma</span>
+              </button>
+              <button type="button" class="yuga-chip" data-yuga="3">
+                <strong>Kali Yuga · 1×</strong>
+                <span>432,000 yrs · 25% Dharma</span>
+              </button>
+            </div>
+            <p id="yuga-readout" style="margin: 0.75rem 0 0; font-size: 0.82rem; color: var(--text-muted); text-align: center;">
+              Golden age of truth, meditative stillness, and effortless alignment with Ṛta (cosmic order).
+            </p>
+          </div>
+
+          <div>
+            <div class="stage-kicker reveal">
+              <span>Stage 07</span>
+              <span>·</span>
+              <span class="stage-kicker__deva">कालचक्र · कल्प व प्रलय</span>
+            </div>
+            <h2 class="stage-title reveal reveal-delay-1">The Eternal Cycle</h2>
+            <p class="stage-subtitle reveal reveal-delay-1">
+              <button type="button" class="term-link" data-term="Kalpa">Kalpa</button>,
+              Mahāyugas &amp; <button type="button" class="term-link" data-term="Pralaya">Pralaya</button>
+            </p>
+
+            <p class="stage-copy reveal reveal-delay-2">
+              In Hindu cosmology, creation is not a single linear event—it is an eternal cosmic
+              respiration: <strong>Sṛṣṭi</strong> (Brahmā · Manifestation),
+              <strong>Sthiti</strong> (Viṣṇu · Preservation), and
+              <strong>Saṃhāra</strong> (Śiva · Dissolution). One thousand <em>Mahāyugas</em>
+              (<strong>4.32 billion years</strong>) compose a single Day of Brahmā (<em>Kalpa</em>),
+              followed by an equally vast Night of Pralaya—returning the cosmos to Stage 1 for a
+              new dawn.
+            </p>
+
+            <blockquote class="verse-card reveal reveal-delay-2">
+              <p class="verse-card__deva">
+                सहस्रयुगपर्यन्तमहर्यद्ब्रह्मणो विदुः ।
+                रात्रिं युगसहस्रान्तां तेऽहोरात्रविदो जनाः ॥
+              </p>
+              <p class="verse-card__iast">
+                sahasra-yuga-paryantam ahar yad brahmaṇo viduḥ |
+                rātriṃ yuga-sahasrāntāṃ te ’horātra-vido janāḥ ||
+              </p>
+              <p class="verse-card__translation">
+                “Those who know that the day of Brahmā endures for a thousand Yuga-cycles, and that
+                His night also lasts a thousand cycles, truly understand cosmic day and night.”
+              </p>
+              <footer class="verse-card__cite">Bhagavad Gītā 8.17</footer>
+            </blockquote>
+
+            <div class="stage-actions reveal reveal-delay-3">
+              <button type="button" class="btn-explore" data-explore="stage-7" data-tab="pralaya">
+                <span>Explore 4 Types of Pralaya &amp; Time Scale</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn-ghost" id="btn-return-void">
+                ↺ Pralaya → Return to Stage 1
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cosmos-footer">
+    <p style="margin: 0;">
+      <strong>Brahmāṇḍa</strong> — Primary Scriptural Sources: <em>Rig Veda</em> (10.129, 10.121, 10.90),
+      <em>Chāndogya</em>, <em>Māṇḍūkya</em> &amp; <em>Taittirīya Upaniṣads</em>, <em>Sāṃkhya Kārikā</em>,
+      <em>Manusmṛti</em>, <em>Bhagavad Gītā</em>, <em>Viṣṇu Purāṇa</em> &amp; <em>Bhāgavata Purāṇa</em>.
+    </p>
+  </footer>
+
+  <!-- Slide-Over Scriptural & Cosmology Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside
+    class="drawer-panel"
+    id="drawer-panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+  >
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-kicker" id="drawer-kicker">Scriptural Context</div>
+        <h3 class="drawer-title" id="drawer-title">Brahmāṇḍa Archive</h3>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close drawer">✕</button>
+    </div>
+
+    <div class="drawer-tabs" id="drawer-tabs"></div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Cosmic Cinema Mode Overlay -->
+  <section
+    class="cinema-overlay"
+    id="cinema-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Brahmanda Animated Creation Film"
+  >
+    <div class="cinema-topbar">
+      <div class="cinema-title-group">
+        <span style="font-family: var(--font-display); color: var(--gold-soft); font-size: 0.95rem; letter-spacing: 0.08em;">
+          BRAHMĀṆḌA · COSMIC FILM
+        </span>
+        <span class="cinema-badge" id="cinema-parallel-badge">Big Bang Parallel</span>
+      </div>
+
+      <div class="cinema-actions">
+        <button type="button" class="cinema-btn" id="cinema-voice-btn" aria-pressed="false">
+          🎙 Narration Off
+        </button>
+        <select id="cinema-voice-select" class="cinema-select" aria-label="Narrator voice">
+          <option value="">Default Narrator</option>
+        </select>
+        <button type="button" class="cinema-btn" id="cinema-speed-btn">1× Speed</button>
+        <button type="button" class="cinema-btn cinema-btn--rec" id="cinema-record-btn">
+          ⏺ Export Video (.webm)
+        </button>
+        <button type="button" class="cinema-btn" id="cinema-close-btn" aria-label="Close Creation Film">
+          ✕ Close
+        </button>
+      </div>
+    </div>
+
+    <div class="cinema-stage-wrap">
+      <canvas id="cinema-canvas"></canvas>
+    </div>
+
+    <div class="cinema-subtitle-bar">
+      <div class="cinema-subtitle-meta">
+        <span class="cinema-subtitle-sanskrit" id="cinema-sub-sanskrit">तदेकम् · नासदीय सूक्त</span>
+        <span>·</span>
+        <span id="cinema-sub-ref" style="color: var(--text-dim);">Rig Veda 10.129.1–2</span>
+        <span>·</span>
+        <span class="cinema-subtitle-parallel" id="cinema-sub-parallel">Quantum Vacuum &amp; Singularity</span>
+      </div>
+      <p class="cinema-subtitle-text" id="cinema-sub-text">
+        Before space, time, or matter, reality rests as a single dimensionless Bindu...
+      </p>
+    </div>
+
+    <div class="cinema-controls">
+      <div class="cinema-scrubber-row">
+        <button type="button" class="cinema-btn" id="cinema-prev-btn" aria-label="Previous Scene">⏮</button>
+        <button type="button" class="cinema-btn is-active" id="cinema-play-btn" aria-label="Play or Pause">⏸ Pause</button>
+        <button type="button" class="cinema-btn" id="cinema-next-btn" aria-label="Next Scene">⏭</button>
+        <input
+          type="range"
+          id="cinema-scrubber"
+          class="cinema-scrubber"
+          min="0"
+          max="86"
+          step="0.1"
+          value="0"
+          aria-label="Film timeline scrubber"
+        />
+        <span class="cinema-time" id="cinema-time">0:00 / 1:26</span>
+      </div>
+
+      <div class="cinema-chapters" id="cinema-chapters"></div>
+    </div>
+  </section>
+
+  <script src="data/scriptures.js"></script>
+  <script src="scripts/cosmos-canvas.js"></script>
+  <script src="scripts/audio-engine.js"></script>
+  <script src="scripts/cinema-engine.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
