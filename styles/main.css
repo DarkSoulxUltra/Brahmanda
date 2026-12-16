@@ -1505,6 +1505,7 @@ main {
 
 .cinema-scrubber {
   flex: 1;
+  min-width: 0;
   accent-color: var(--gold);
   cursor: pointer;
 }
@@ -1540,4 +1541,286 @@ main {
   border-color: var(--gold);
   color: var(--gold-soft);
   background: rgba(212, 175, 55, 0.15);
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVE POLISH (Portrait <= 768px & Landscape Phones)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .site-header {
+    padding: 0.65rem 0.85rem;
+    gap: 0.45rem;
+  }
+
+  .brand-mark__om {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  .header-actions {
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .pill-btn {
+    padding: 0.38rem 0.66rem;
+    font-size: 0.72rem;
+    gap: 0.35rem;
+  }
+
+  .stage {
+    padding: 5.25rem 0.95rem 5.5rem;
+  }
+
+  .verse-card {
+    padding: 1rem 1.05rem;
+    overflow-wrap: anywhere;
+  }
+
+  .visual-panel {
+    padding: 0.95rem;
+  }
+
+  .yuga-legend {
+    grid-template-columns: 1fr;
+  }
+
+  /* Mobile Cinema Mode: full-width video, zero off-screen buttons */
+  .cinema-overlay {
+    height: 100vh;
+    height: 100dvh;
+    padding: 0.55rem 0.65rem 0.75rem;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cinema-overlay:fullscreen,
+  .cinema-overlay:-webkit-full-screen,
+  .cinema-overlay.is-theater-fullscreen {
+    height: 100vh;
+    height: 100dvh;
+    padding: 0.45rem 0.5rem 0.6rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .cinema-topbar {
+    gap: 0.35rem;
+  }
+
+  .cinema-badge {
+    display: none;
+  }
+
+  .cinema-actions {
+    width: 100%;
+    gap: 0.3rem;
+  }
+
+  .cinema-btn {
+    padding: 0.34rem 0.56rem;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .cinema-select {
+    max-width: 132px;
+    height: 28px;
+    padding: 0 0.5rem;
+    font-size: 0.68rem;
+  }
+
+  .cinema-stage-wrap {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0.15rem 0;
+  }
+
+  #cinema-canvas {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 45dvh;
+    border-radius: 12px;
+  }
+
+  .cinema-overlay:fullscreen .cinema-title-group,
+  .cinema-overlay:-webkit-full-screen .cinema-title-group,
+  .cinema-overlay.is-theater-fullscreen .cinema-title-group {
+    display: none;
+  }
+
+  .cinema-overlay:fullscreen #cinema-canvas,
+  .cinema-overlay:-webkit-full-screen #cinema-canvas,
+  .cinema-overlay.is-theater-fullscreen #cinema-canvas {
+    max-height: 58dvh;
+  }
+
+  .cinema-subtitle-bar {
+    padding: 0.55rem 0.75rem;
+    margin: 0;
+    border-radius: 12px;
+  }
+
+  .cinema-subtitle-meta {
+    font-size: 0.68rem;
+    gap: 0.35rem;
+  }
+
+  .cinema-subtitle-text {
+    font-size: 0.8rem;
+    line-height: 1.42;
+  }
+
+  .cinema-controls {
+    gap: 0.45rem;
+  }
+
+  .cinema-scrubber-row {
+    gap: 0.35rem;
+  }
+
+  .cinema-time {
+    min-width: 62px;
+    font-size: 0.68rem;
+  }
+
+  /* Single horizontal swipe row for chapters on mobile so controls never overflow */
+  .cinema-chapters,
+  .cinema-overlay:fullscreen .cinema-chapters,
+  .cinema-overlay:-webkit-full-screen .cinema-chapters,
+  .cinema-overlay.is-theater-fullscreen .cinema-chapters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 0.35rem;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cinema-chapters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cinema-chap-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.28rem 0.58rem;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .brand-mark__text {
+    display: none;
+  }
+
+  .stage-actions {
+    gap: 0.55rem;
+  }
+
+  .btn-explore,
+  .btn-ghost {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .cinema-overlay,
+  .cinema-overlay:fullscreen,
+  .cinema-overlay:-webkit-full-screen,
+  .cinema-overlay.is-theater-fullscreen {
+    height: 100dvh;
+    padding: 0.28rem 0.65rem 0.35rem;
+    gap: 0.2rem;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .cinema-title-group {
+    display: none;
+  }
+
+  .cinema-topbar {
+    justify-content: flex-end;
+  }
+
+  .cinema-btn {
+    padding: 0.24rem 0.52rem;
+    font-size: 0.68rem;
+  }
+
+  .cinema-select {
+    height: 25px;
+    font-size: 0.68rem;
+    max-width: 145px;
+  }
+
+  .cinema-stage-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: 0;
+  }
+
+  #cinema-canvas {
+    width: auto;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 10px;
+  }
+
+  .cinema-subtitle-bar {
+    padding: 0.22rem 0.65rem;
+    margin: 0;
+    border-radius: 10px;
+  }
+
+  .cinema-subtitle-meta {
+    display: none;
+  }
+
+  .cinema-subtitle-text {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+
+  .cinema-controls {
+    gap: 0.22rem;
+  }
+
+  .cinema-chapters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 0.3rem;
+    scrollbar-width: none;
+  }
+
+  .cinema-chapters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cinema-chap-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.67rem;
+  }
+
+  /* Maximize video size in landscape fullscreen (use ⏮ / ⏭ on scrubber for chapters) */
+  .cinema-overlay:fullscreen .cinema-chapters,
+  .cinema-overlay:-webkit-full-screen .cinema-chapters,
+  .cinema-overlay.is-theater-fullscreen .cinema-chapters {
+    display: none;
+  }
 }
