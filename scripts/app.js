@@ -659,6 +659,7 @@
   const cinemaVoiceSelect = document.getElementById("cinema-voice-select");
   const cinemaSpeedBtn = document.getElementById("cinema-speed-btn");
   const cinemaRecordBtn = document.getElementById("cinema-record-btn");
+  const cinemaFullscreenBtn = document.getElementById("cinema-fullscreen-btn");
 
   const cinemaParallelBadge = document.getElementById("cinema-parallel-badge");
   const cinemaSubSanskrit = document.getElementById("cinema-sub-sanskrit");
@@ -776,11 +777,117 @@
     if (btnCinemaOpen) btnCinemaOpen.addEventListener("click", openCinema);
     if (btnHeroCinema) btnHeroCinema.addEventListener("click", openCinema);
 
+    function getFullscreenElement() {
+      return (
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.mozFullScreenElement ||
+        document.msFullscreenElement ||
+        null
+      );
+    }
+
+    function isAnyFullscreen() {
+      return (
+        getFullscreenElement() === cinemaOverlay ||
+        cinemaOverlay.classList.contains("is-theater-fullscreen")
+      );
+    }
+
+    function exitCinemaFullscreen() {
+      cinemaOverlay.classList.remove("is-theater-fullscreen");
+      if (getFullscreenElement()) {
+        const exitFn =
+          document.exitFullscreen ||
+          document.webkitExitFullscreen ||
+          document.mozCancelFullScreen ||
+          document.msExitFullscreen;
+        if (typeof exitFn === "function") {
+          try {
+            const p = exitFn.call(document);
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          } catch (_) {}
+        }
+      }
+      syncFullscreenButton();
+    }
+
+    function syncFullscreenButton() {
+      if (!cinemaFullscreenBtn) return;
+      const isFs = isAnyFullscreen();
+      cinemaFullscreenBtn.classList.toggle("is-active", isFs);
+      cinemaFullscreenBtn.setAttribute("aria-pressed", String(isFs));
+      cinemaFullscreenBtn.textContent = isFs ? "⛶ Exit Fullscreen" : "⛶ Fullscreen";
+    }
+
+    if (cinemaFullscreenBtn) {
+      cinemaFullscreenBtn.addEventListener("click", () => {
+        if (isAnyFullscreen()) {
+          exitCinemaFullscreen();
+        } else {
+          const reqFn =
+            cinemaOverlay.requestFullscreen ||
+            cinemaOverlay.webkitRequestFullscreen ||
+            cinemaOverlay.mozRequestFullScreen ||
+            cinemaOverlay.msRequestFullscreen;
+          if (typeof reqFn === "function") {
+            let settled = false;
+            try {
+              const p = reqFn.call(cinemaOverlay);
+              if (p && typeof p.then === "function") {
+                p.then(() => {
+                  settled = true;
+                  if (getFullscreenElement() !== cinemaOverlay) {
+                    cinemaOverlay.classList.add("is-theater-fullscreen");
+                  } else {
+                    cinemaOverlay.classList.remove("is-theater-fullscreen");
+                  }
+                  syncFullscreenButton();
+                }).catch(() => {
+                  settled = true;
+                  cinemaOverlay.classList.add("is-theater-fullscreen");
+                  syncFullscreenButton();
+                });
+              }
+            } catch (_) {
+              settled = true;
+              cinemaOverlay.classList.add("is-theater-fullscreen");
+              syncFullscreenButton();
+            }
+            // Fallback for embedded webviews where requestFullscreen() neither resolves nor rejects
+            setTimeout(() => {
+              if (!settled && getFullscreenElement() !== cinemaOverlay && cinemaOverlay.classList.contains("is-open")) {
+                cinemaOverlay.classList.add("is-theater-fullscreen");
+                syncFullscreenButton();
+              }
+            }, 180);
+          } else {
+            cinemaOverlay.classList.add("is-theater-fullscreen");
+            syncFullscreenButton();
+          }
+        }
+      });
+    }
+
+    ["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"].forEach(
+      (evt) => document.addEventListener(evt, syncFullscreenButton)
+    );
+
     if (cinemaCloseBtn) {
-      cinemaCloseBtn.addEventListener("click", () => window.BrahmandaCinema.close());
+      cinemaCloseBtn.addEventListener("click", () => {
+        exitCinemaFullscreen();
+        window.BrahmandaCinema.close();
+      });
     }
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && cinemaOverlay.classList.contains("is-open")) {
+        if (getFullscreenElement()) {
+          return;
+        }
+        if (cinemaOverlay.classList.contains("is-theater-fullscreen")) {
+          exitCinemaFullscreen();
+          return;
+        }
         window.BrahmandaCinema.close();
       }
     });

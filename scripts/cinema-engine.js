@@ -1580,6 +1580,8 @@ window.BrahmandaCinema = (function () {
       if (!overlayEl) return;
       resolveLockedVoice();
       isOpen = true;
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
       overlayEl.classList.add("is-open");
       overlayEl.setAttribute("aria-hidden", "false");
       if (timeline[startIndex]) currentTime = timeline[startIndex].start;
@@ -1592,6 +1594,8 @@ window.BrahmandaCinema = (function () {
     close() {
       isOpen = false;
       isPlaying = false;
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
       if (isRecording) stopRecording();
       cancelSpeech();
       if (rafId) cancelAnimationFrame(rafId);

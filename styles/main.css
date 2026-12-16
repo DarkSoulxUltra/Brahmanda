@@ -1296,6 +1296,60 @@ main {
   pointer-events: auto;
 }
 
+.cinema-overlay:fullscreen,
+.cinema-overlay:-webkit-full-screen,
+.cinema-overlay.is-theater-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  padding: 0.35rem 0.7rem 0.45rem;
+  overflow: hidden;
+  background: #020307;
+}
+
+.cinema-overlay:fullscreen .cinema-stage-wrap,
+.cinema-overlay:-webkit-full-screen .cinema-stage-wrap,
+.cinema-overlay.is-theater-fullscreen .cinema-stage-wrap {
+  margin: 0.25rem 0;
+}
+
+.cinema-overlay:fullscreen .cinema-subtitle-bar,
+.cinema-overlay:-webkit-full-screen .cinema-subtitle-bar,
+.cinema-overlay.is-theater-fullscreen .cinema-subtitle-bar {
+  padding: 0.35rem 0.85rem;
+  margin-bottom: 0.25rem;
+  background: rgba(5, 6, 14, 0.72);
+}
+
+.cinema-overlay:fullscreen .cinema-subtitle-text,
+.cinema-overlay:-webkit-full-screen .cinema-subtitle-text,
+.cinema-overlay.is-theater-fullscreen .cinema-subtitle-text {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.cinema-overlay:fullscreen .cinema-controls,
+.cinema-overlay:-webkit-full-screen .cinema-controls,
+.cinema-overlay.is-theater-fullscreen .cinema-controls {
+  max-width: 1320px;
+  gap: 0.35rem;
+}
+
+.cinema-overlay:fullscreen .cinema-chapters,
+.cinema-overlay:-webkit-full-screen .cinema-chapters,
+.cinema-overlay.is-theater-fullscreen .cinema-chapters {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.28rem;
+}
+
+.cinema-overlay:fullscreen .cinema-chap-btn,
+.cinema-overlay:-webkit-full-screen .cinema-chap-btn,
+.cinema-overlay.is-theater-fullscreen .cinema-chap-btn {
+  padding: 0.2rem 0.52rem;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
 .cinema-topbar {
   display: flex;
   flex-wrap: wrap;
@@ -1388,7 +1442,10 @@ main {
 #cinema-canvas {
   max-width: 100%;
   max-height: 100%;
+  width: auto;
+  height: auto;
   aspect-ratio: 16 / 9;
+  object-fit: contain;
   border-radius: 18px;
   border: 1px solid rgba(212, 175, 55, 0.3);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(56, 189, 248, 0.12);
